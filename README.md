@@ -28,6 +28,8 @@ tarefa_gb.exe
 > pelo caminho absoluto do código-fonte. Em outro computador, recompile seguindo os
 > passos abaixo para garantir que as imagens e o mapa sejam encontrados.
 
+
+
 ### Pré-requisitos
 
 - **CMake** 3.10 ou superior.
@@ -106,9 +108,9 @@ ENEMIES 3 ...            <- nº de inimigos + (col linha eixo direção)
 
 ---
 
-# Como o tilemap funciona (visão técnica de alto nível)
+# Como o tilemap funciona
 
-Esta seção explica as ideias centrais do código — útil para a apresentação.
+Esta seção explica as ideias centrais do código.
 
 ## 1. Projeção isométrica em diamante (mundo → tela)
 
@@ -141,8 +143,7 @@ para cada (row, col):
     desenha o mesmo losango
 ```
 
-Isso segue a dica do enunciado ("preencher a grade com um retângulo transladado")
-e mantém a memória de vídeo mínima.
+Isso mantém a memória de vídeo mínima.
 
 ## 3. O tileset e a escolha do tile (offset de textura)
 

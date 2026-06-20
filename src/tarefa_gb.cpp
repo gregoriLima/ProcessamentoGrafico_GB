@@ -19,12 +19,12 @@
 
 using namespace std;
 
-// tamanho da janela (proporcao 2:1 combina com a vista isometrica)
+// tamanho da janela (proporção 2:1 combina com a vista isométrica)
 int g_gl_width = 800;
 int g_gl_height = 400;
 GLFWwindow *g_window = NULL;
 
-// limites do espaco que o mapa vai ocupar (coordenadas do mundo)
+// limites do espaço que o mapa vai ocupar (coordenadas do mundo)
 float xi = -1.0f;
 float xf = 1.0f;
 float yi = -1.0f;
@@ -32,22 +32,22 @@ float yf = 1.0f;
 float w = xf - xi;
 float h = yf - yi;
 
-// tamanho de cada tile no espaco do mundo
+// tamanho de cada tile no espaço do mundo
 float tw = 0.0f;
 float th = 0.0f;
 
-// quantas colunas/linhas o tileset tem (lido do arquivo de configuracao)
+// quantas colunas/linhas o tileset tem (lido do arquivo de configuração)
 int g_tilesetCols = 9;
 int g_tilesetRows = 9;
 string g_tilesetFile = "terrain.png";
 
-// fracao de UV que cada tile ocupa na textura do tileset
+// fração de UV que cada tile ocupa na textura do tileset
 float tileW = 0.0f;
 float tileH = 0.0f;
 float tileW2 = 0.0f;
 float tileH2 = 0.0f;
 
-// o personagem e' desenhado com um spritesheet de 4 quadros (animacao)
+// o personagem é desenhado com um spritesheet de 4 quadros (animação)
 const int PLAYER_FRAMES = 4;
 // quando o jogador sai de um tile ele troca por este tile (rastro / "troca de tile")
 const int TRAIL_TILE = 54;
@@ -57,10 +57,10 @@ DiamondView tview(xi, yi);
 TileMap *tmap = NULL;
 
 // tabela de tiles caminhaveis: g_walkable[id] == true se da pra pisar nesse tile
-// e' preenchida pela lista WALK do arquivo de configuracao
+// é preenchida pela lista WALK do arquivo de configuracao
 bool g_walkable[256];
 
-// objetos do jogo (todas as posicoes vem do arquivo de configuracao)
+// objetos do jogo (todas as posições vem do arquivo de configuração)
 struct Coin { int c; int r; bool taken; };
 struct Lava { int c; int r; };
 struct EnemyState { int c; int r; int dir; int axis; }; // axis 0 = anda na coluna, 1 = anda na linha
@@ -334,7 +334,7 @@ bool loadGame(const string &filename) {
         g_lava[i].r = height - 1 - rr;
     }
 
-    // inimigos que se movem (encostou = morrer)
+    // inimigos que se movem (encostou = morreu)
     arq >> label; // ENEMIES
     arq >> g_numEnemies;
     if (g_numEnemies > MAX_ENEMIES) {
@@ -568,14 +568,14 @@ int main() {
         return 1;
     }
 
-    // liga teste de profundidade (coisas na frente tapam o que ta atras)
+    // liga teste de profundidade (coisas na frente tapam o que esta atras)
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LESS);
     // liga transparencia
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    // carrega todo o jogo (mapa, tiles caminhaveis e objetos) do arquivo de configuracao
+    // carrega todo o jogo (mapa, tiles caminhaveis e objetos) do arquivo de configuração
     const string mapPath = sourceAssetPath("exemplo/mapa.tmap");
     if (!loadGame(mapPath)) {
         glfwDestroyWindow(g_window);
@@ -592,7 +592,7 @@ int main() {
     tileH2 = tileH / 2.0f;
     tview.setMapSize(tmap->getWidth(), tmap->getHeight());
 
-    // textura do terreno (nome vem do arquivo de configuracao)
+    // textura do terreno (nome vem do arquivo de configuração)
     const string texturePath = sourceAssetPath(("exemplo/" + g_tilesetFile).c_str());
     GLuint tilesetTexture = 0;
     if (!loadTexture(tilesetTexture, texturePath)) {
@@ -679,14 +679,14 @@ int main() {
     }
 
     // forma de losango de cada tile (4 pontos: cima, direita, baixo, esquerda)
-    // cada vertice tem posicao XY e coordenada UV pra textura
+    // cada vértice tem posicao XY e coordenada UV pra textura
     const float tileVertices[] = {
         0.0f,      th * 0.5f, 0.0f,   tileH2,
         tw * 0.5f, 0.0f,      tileW2, 0.0f,
         tw,        th * 0.5f, tileW,  tileH2,
         tw * 0.5f, th,        tileW2, tileH,
     };
-    const unsigned int tileIndices[] = {0, 1, 3, 3, 1, 2}; // dois triangulos formam o losango
+    const unsigned int tileIndices[] = {0, 1, 3, 3, 1, 2}; // dois triângulos formam o losango
 
     GLuint tileVAO = 0;
     GLuint tileVBO = 0;
@@ -705,7 +705,7 @@ int main() {
     glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void *)(2 * sizeof(float)));
     glEnableVertexAttribArray(1);
 
-    // geometria do personagem: um retangulo "em pe" centrado na base (y=0)
+    // geometria do personagem: um retangulo "em pé" centrado na base (y=0)
     // a UV cobre apenas 1 quadro do spritesheet (1/PLAYER_FRAMES de largura)
     const float pHalfW = tw * 0.32f;
     const float pHeight = tw * 0.80f;
@@ -768,7 +768,7 @@ int main() {
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 2 * sizeof(float), (void *)0);
     glEnableVertexAttribArray(0);
 
-    // shaders do texto: posiciona cada pixel da letra usando matriz ortografica
+    // shaders do texto: posiciona cada pixel da letra usando matriz ortográfica
     const char *textVertexShader =
         "#version 330 core\n"
         "layout (location = 0) in vec3 vp;\n"
@@ -820,7 +820,7 @@ int main() {
             glfwSetWindowShouldClose(g_window, 1);
         }
 
-        // se o jogo acabou e o jogador apertar enter, recomeca
+        // se o jogo acabou e o jogador apertar enter, recomeça
         const bool enterNow = glfwGetKey(g_window, GLFW_KEY_ENTER) == GLFW_PRESS;
         if (enterNow && !keyLatch.enter && g_state != GAME_RUNNING) {
             resetGame(tempoAnterior);
@@ -828,7 +828,7 @@ int main() {
         keyLatch.enter = enterNow;
 
         if (g_state == GAME_RUNNING) {
-            // 4 direcoes retas (setas) + 4 diagonais (Q E Z C) = 8 direcoes isometricas
+            // 4 direções retas (setas) + 4 diagonais (Q E Z C) = 8 direções isométricas
             processMovementKey(GLFW_KEY_UP,    keyLatch.up,    DIRECTION_SOUTH);
             processMovementKey(GLFW_KEY_DOWN,  keyLatch.down,  DIRECTION_NORTH);
             processMovementKey(GLFW_KEY_LEFT,  keyLatch.left,  DIRECTION_WEST);
