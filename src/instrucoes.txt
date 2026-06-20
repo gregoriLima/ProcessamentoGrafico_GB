@@ -1,0 +1,92 @@
+Implementação de um jogo simples com Tilemap Isométrico
+Objetivo: Implementar um protótipo de um jogo simples com tilemap isométrico do tipo diamond ou staggered (mapa e controle de personagens). Para tal, é necessário:
+
+·         Implementar um mapa com no mínimo 15x15 tiles
+
+·         Elaborar uma maneira de codificar os mapas em ARQUIVOS DE CONFIGURAÇÃO
+
+o   Exemplo tileset tilesetIso.png com 7 tiles, que serão indexados de 0 a 6:
+
+
+o   Exemplo de um arquivo de configuração map.txt de um mapa 3x3 tiles com 57x114pixels:
+
+tilesetIso.png 7 57 114
+
+3 3
+
+1 1 4
+
+4 1 4
+
+4 4 1
+
+
+
+·         O personagem deverá ser implementado como um sprite animado (como no exercício do Módulo 5)
+
+·       O personagem será controlado preferencialmente via teclado, só podendo andar sobre os tiles caminháveis nas 8 direções possíveis no tilemap isométrico (N, S, L, O, NE, NO, SE, SO)
+
+·         O movimento pode ser apenas considerando o centro dos tiles (o personagem deslocando-se do centro de um tile para outro)
+
+·         Deverá ser definida uma lógica de tiles caminháveis e não caminháveis (por exemplo, personagem não pode caminhar na água)
+
+·         Deve ser implementado um sistema de coleta e evitação de itens, por exemplo: o personagem coleta moedas e evita pisar na lava para não morrer
+
+·         Deve ser implementado, também, algum mecanismo de troca de tile. Por exemplo, quando o personagem pisa em cima ele troca de cor
+
+·         Deve ser implementado um objetivo para vencer o jogo, como por exemplo coletar x itens ou chegar até um tile específico do mapa
+
+·         Colocar a lógica de posicionamento dos objetos no arquivo txt
+
+·         Colocar a lógica de tiles caminháveis no arquivo txt
+
+
+Lembrete: importante explicar aspectos relevantes do código em relação à aplicação desenvolvida, o porquê das decisões realizadas no projeto; aspectos que evidenciem o entendimento sobre o que foi feito. Durante a apresentação, evitem simplesmente ficar lendo as linhas de código-fonte, isso não conta em nada na avaliação de "entendimento do conteúdo". Por exemplo, "variável totalDePontos é utilizada para armazenar o total de pontos"... isso não precisa ser explicado. Apenas com esse tipo de comentário não fica claro que o aluno entendeu o que foi feito.
+
+
+Desenho e Mouse
+// DESENHO:
+X? = c * TW2 + (r * TW2)
+Y? = c * TH2 - (r * TH2)
+
+// INVERSA (MOUSE)
+// * É necessário conferir e, talvez, revisar a equações abaixo
+// sistema de equações 
+c? = (X - (r? * TW2)) / TW2
+r? = (Y - (c? * TH2)) / TH2
+
+// sistema substituindo variável c? na equação r?
+c? = (X - (r? * TW2)) / TW2
+r? = (Y - (((Y - (r? * TH2)) / TH2) * TH2)) / TH2 
+Dicas
+init()
+
+gerar modelo (vértices e mapeamento de textura), carregar imagens, carregar tilemap (matriz de ids). VBO, VAO e TID
+pode ser feito com apenas um retângulo "transladado" preencher a grade (mesmo isométrico)
+criar shaders
+gerar uma matriz ortho (SRU) = dimensões da tela (SRD).
+GameObjects - (x, y, lin, col, sprite, frame, status ...)
+eventos()
+
+façam mapeamento de tecla e do mouse
+atualização do estado do jogo (GOs)
+Via regra, não altera VBO
+draw()
+
+limpa tela
+desenhar tile-a-tile, percorrer a matriz do tilemap.
+offx, offy da textura de acordo com o tile.
+passagem de uniforms, conforme o caso
+drawArrays ou drawElements
+swapBuffers.
+VÍDEO:
+
+Formato MP4.
+Zoom no código-fonte!!
+Tempo máx 15min
+Explicar partes importantes do código, decisões de projeto (porque foi feito de tal forma), execução, ...
+Mais recursos de consulta
+Para consultar dev isométrico com jogos
+Material tem formulação isométrica diamente diferente, porém mais simples que a apresentada.
+https://gamedevelopment.tutsplus.com/creating-isometric-worlds-primer-for-game-developers-updated--cms-28392t
+https://gamedevelopment.tutsplus.com/updated-primer-for-creating-isometric-worlds-continued--cms-28503t

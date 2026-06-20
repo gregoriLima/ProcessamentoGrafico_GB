@@ -1,0 +1,14 @@
+# Diretório de build (gerado pelo CMake; inclui dependências baixadas via FetchContent)
+/build/
+
+# Configuração local do Claude Code
+/.claude/
+
+# Binários/objetos
+*.exe
+*.obj
+*.o
+
+# Arquivos de sistema/editor
+Thumbs.db
+.DS_Store
