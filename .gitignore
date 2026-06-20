@@ -4,8 +4,9 @@
 # Configuração local do Claude Code
 /.claude/
 
-# Binários/objetos
+# Binários/objetos (exceto o executável já compilado na raiz, para testes rápidos)
 *.exe
+!/tarefa_gb.exe
 *.obj
 *.o
 

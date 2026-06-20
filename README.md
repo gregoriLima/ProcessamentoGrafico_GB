@@ -15,6 +15,19 @@ da lava e dos inimigos que se movem.
 
 ## Como compilar e rodar
 
+### Executável já compilado (teste rápido)
+
+Para facilitar os testes, o binário já compilado (**Windows x64**) está disponível
+na **raiz do projeto**: basta executar
+
+```
+tarefa_gb.exe
+```
+
+> Esse `.exe` foi compilado nesta máquina e localiza os assets (`src/exemplo/...`)
+> pelo caminho absoluto do código-fonte. Em outro computador, recompile seguindo os
+> passos abaixo para garantir que as imagens e o mapa sejam encontrados.
+
 ### Pré-requisitos
 
 - **CMake** 3.10 ou superior.
